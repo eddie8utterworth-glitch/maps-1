@@ -2,18 +2,20 @@
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>Map</title>
+  <title>My Map</title>
 
+  <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 
   <style>
     html, body {
       margin: 0;
+      padding: 0;
       height: 100%;
     }
     #map {
       width: 100%;
-      height: 100%;
+      height: 600px; /* Adjust height as needed */
     }
   </style>
 </head>
@@ -21,20 +23,23 @@
 
 <div id="map"></div>
 
+<!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
+  // 1️⃣ Create the map centered at a location (adjust lat/lng & zoom as needed)
   var map = L.map('map').setView([21.75, -72.28], 12);
 
-  // Basemap (clean style)
+  // 2️⃣ Add a basemap layer (clean style)
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
     maxZoom: 18
   }).addTo(map);
 
-  // 👇 PASTE YOUR GEOJSON HERE
-   {
-  "type"; "FeatureCollection",
-  "features"; [
+  // 3️⃣ YOUR GEOJSON DATA GOES HERE
+  // Replace the empty features array with your GeoJSON features
+  var geojsonData = {
+    "type": "FeatureCollection",
+    "features": [
     {
       "type": "Feature",
       "geometry": {
@@ -13334,25 +13339,24 @@
       }
     }
   ]
-}
+};
 
-  function style(feature) {
-    return {
-      color: feature.properties.color || "#3266a8",
-      fillOpacity: 0.3,
-      weight: 2
-    };
-  }
-
+  // 4️⃣ Style and add polygons to the map
   L.geoJSON(geojsonData, {
-    style: style,
+    style: function(feature) {
+      return {
+        color: feature.properties.color || "#3266a8", // fallback color
+        fillOpacity: 0.3,
+        weight: 2
+      };
+    },
     onEachFeature: function(feature, layer) {
-      if (feature.properties.name) {
+      // Add popup with name if exists
+      if (feature.properties && feature.properties.name) {
         layer.bindPopup(feature.properties.name);
       }
     }
   }).addTo(map);
-
 </script>
 
 </body>
